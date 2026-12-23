@@ -1,26 +1,507 @@
-@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-jetbrains-mono);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  --background: oklch(0.985 0.002 264);
+  --foreground: oklch(0.16 0.02 264);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.02 264);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.02 264);
+
+  --primary: oklch(0.52 0.23 275);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.95 0.01 264);
+  --secondary-foreground: oklch(0.25 0.02 264);
+
+  --muted: oklch(0.95 0.01 264);
+  --muted-foreground: oklch(0.52 0.02 264);
+
+  --accent: oklch(0.94 0.03 275);
+  --accent-foreground: oklch(0.35 0.16 275);
+
+  --destructive: oklch(0.58 0.23 27);
+
+  --border: oklch(0.90 0.01 264);
+  --input: oklch(0.90 0.01 264);
+  --ring: oklch(0.58 0.19 275);
+
+  --chart-1: oklch(0.58 0.22 275);
+  --chart-2: oklch(0.68 0.16 190);
+  --chart-3: oklch(0.72 0.16 145);
+  --chart-4: oklch(0.76 0.16 75);
+  --chart-5: oklch(0.65 0.20 330);
+
+  --sidebar: oklch(0.97 0.005 264);
+  --sidebar-foreground: oklch(0.20 0.02 264);
+  --sidebar-primary: oklch(0.52 0.23 275);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.93 0.025 275);
+  --sidebar-accent-foreground: oklch(0.35 0.16 275);
+  --sidebar-border: oklch(0.90 0.01 264);
+  --sidebar-ring: oklch(0.58 0.19 275);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.13 0.012 264);
+  --foreground: oklch(0.96 0.005 264);
+
+  --card: oklch(0.17 0.015 264);
+  --card-foreground: oklch(0.96 0.005 264);
+
+  --popover: oklch(0.19 0.015 264);
+  --popover-foreground: oklch(0.96 0.005 264);
+
+  --primary: oklch(0.66 0.20 275);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.22 0.015 264);
+  --secondary-foreground: oklch(0.92 0.005 264);
+
+  --muted: oklch(0.21 0.015 264);
+  --muted-foreground: oklch(0.66 0.015 264);
+
+  --accent: oklch(0.25 0.045 275);
+  --accent-foreground: oklch(0.84 0.10 275);
+
+  --destructive: oklch(0.65 0.21 25);
+
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.66 0.20 275);
+
+  --chart-1: oklch(0.68 0.20 275);
+  --chart-2: oklch(0.72 0.15 190);
+  --chart-3: oklch(0.75 0.16 145);
+  --chart-4: oklch(0.78 0.16 75);
+  --chart-5: oklch(0.70 0.20 330);
+
+  --sidebar: oklch(0.15 0.015 264);
+  --sidebar-foreground: oklch(0.91 0.005 264);
+  --sidebar-primary: oklch(0.66 0.20 275);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.23 0.04 275);
+  --sidebar-accent-foreground: oklch(0.88 0.08 275);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.66 0.20 275);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground;
+    font-family: var(--font-geist-sans), sans-serif;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  ::selection {
+    background: oklch(0.55 0.20 275 / 30%);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .font-code {
+    font-family: var(--font-jetbrains-mono), monospace;
+  }
+
+  .glass {
+    background: oklch(1 0 0 / 3%);
+    border: 1px solid oklch(1 0 0 / 8%);
+    backdrop-filter: blur(16px);
+  }
+
+  .gradient-text {
+    background: linear-gradient(110deg, #a78bfa, #818cf8, #c084fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .subtle-grid {
+    background-image:
+      linear-gradient(to right, oklch(1 0 0 / 3%) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(1 0 0 / 3%) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+@keyframes flowtrack-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flowtrack-glow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes flowtrack-bar {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.dashboard-reveal {
+  animation: flowtrack-rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.dashboard-hero {
+  animation-delay: 80ms;
+}
+
+.dashboard-glow {
+  animation: flowtrack-glow 6s ease-in-out infinite;
+}
+
+.dashboard-stats .dashboard-stat-card {
+  animation: flowtrack-rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.dashboard-stats .dashboard-stat-card:nth-child(1) {
+  animation-delay: 150ms;
+}
+
+.dashboard-stats .dashboard-stat-card:nth-child(2) {
+  animation-delay: 250ms;
+}
+
+.dashboard-stats .dashboard-stat-card:nth-child(3) {
+  animation-delay: 350ms;
+}
+
+.dashboard-stats .dashboard-stat-card:nth-child(4) {
+  animation-delay: 450ms;
+}
+
+.dashboard-stat-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+  box-shadow: 0 12px 35px -18px var(--primary);
+}
+
+.dashboard-chart-bar {
+  transform-origin: bottom;
+  animation: flowtrack-bar 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: background-color 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-reveal,
+  .dashboard-glow,
+  .dashboard-stat-card,
+  .dashboard-chart-bar {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+@keyframes task-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kanban-column-enter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes task-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.task-create-button {
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.task-create-button:hover {
+  box-shadow: 0 8px 25px -10px var(--primary);
+}
+
+.task-list-item {
+  animation: task-card-enter 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease;
+}
+
+.task-list-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: 0 8px 25px -15px var(--primary);
+}
+
+.task-list-item button {
+  transition: transform 200ms ease, color 200ms ease, background-color 200ms ease;
+}
+
+.task-list-item button:hover {
+  transform: scale(1.12);
+}
+
+.task-dialog {
+  animation: task-dialog-enter 300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.kanban-column {
+  animation: kanban-column-enter 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition:
+    border-color 250ms ease,
+    background-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.kanban-column:nth-child(1) {
+  animation-delay: 100ms;
+}
+
+.kanban-column:nth-child(2) {
+  animation-delay: 220ms;
+}
+
+.kanban-column:nth-child(3) {
+  animation-delay: 340ms;
+}
+
+.kanban-task-card {
+  animation: task-card-enter 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease,
+    opacity 200ms ease;
+}
+
+.kanban-task-card:hover {
+  box-shadow: 0 12px 28px -16px var(--primary);
+}
+
+.kanban-column:has(.kanban-task-card:hover) {
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-list-item,
+  .task-dialog,
+  .kanban-column,
+  .kanban-task-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes focus-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes focus-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes focus-ring-glow {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
+.focus-page-enter {
+  animation: focus-page-enter 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.focus-header-enter {
+  animation: focus-panel-enter 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.focus-panel-enter {
+  animation: focus-panel-enter 750ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.focus-stat-card:nth-child(1) {
+  animation: focus-panel-enter 650ms 150ms both;
+}
+
+.focus-stat-card:nth-child(2) {
+  animation: focus-panel-enter 650ms 250ms both;
+}
+
+.focus-progress-ring {
+  transition: stroke-dashoffset 1000ms linear;
+}
+
+.focus-ring-glow {
+  animation: focus-ring-glow 3s ease-in-out infinite;
+}
+
+.focus-background-glow {
+  animation: focus-ring-glow 7s ease-in-out infinite;
+}
+
+.focus-control-button {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-page-enter,
+  .focus-header-enter,
+  .focus-panel-enter,
+  .focus-stat-card,
+  .focus-ring-glow,
+  .focus-background-glow {
+    animation: none !important;
+  }
+
+  .focus-progress-ring,
+  .focus-control-button {
+    transition: none !important;
+  }
 }
